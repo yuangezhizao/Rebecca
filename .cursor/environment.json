@@ -1,0 +1,18 @@
+{
+  "name": "Rebecca",
+  "user": "ubuntu",
+  "install": "bash ./.cursor/install.sh",
+  "terminals": [
+    {
+      "name": "rebecca-hal",
+      "command": "./hal/service/target/release/rebecca-hal-service --host 0.0.0.0 --port 12580 --mock-screen --mock-imu --mock-backlight --verbose",
+      "description": "Rebecca HAL 服务（mock 模式，无需硬件）。HTTP API 监听 12580，提供 imu0 / backlight0 设备与 /apis /devices /version 等接口。无 framebuffer 的环境下 screen 设备会被跳过。"
+    }
+  ],
+  "ports": [
+    {
+      "name": "rebecca-hal",
+      "port": 12580
+    }
+  ]
+}
